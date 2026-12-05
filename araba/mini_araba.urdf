@@ -1,0 +1,192 @@
+<?xml version="1.0"?>
+<robot name="mini_araba">
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <box size="0.5 0.3 0.1" />
+            </geometry>
+            <material name="mavi">
+                <color rgba="0.2 0.4 0.8 1.0" />
+            </material>
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.5 0.3 0.1" />
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="3.0" />
+            <inertia ixx="0.025" ixy="0" ixz="0"
+                iyy="0.065" iyz="0"
+                izz="0.085" />
+        </inertial>
+    </link>
+    <link name="sol_arka_tekerlek">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5708 0 0" />
+            <geometry>
+                <cylinder radius="0.06" length="0.04" />
+            </geometry>
+            <material name="siyah">
+                <color rgba="0.1 0.1 0.1 1.0" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5708 0 0" />
+            <geometry>
+                <cylinder radius="0.06" length="0.04" />
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.3" />
+            <inertia ixx="0.00031" ixy="0" ixz="0"
+                iyy="0.00054" iyz="0"
+                izz="0.00031" />
+        </inertial>
+    </link>
+    <joint name="sol_arka_eklem" type="continuous">
+        <parent link="base_link" />
+        <child link="sol_arka_tekerlek" />
+        <origin xyz="-0.17 0.17 -0.05" />
+        <axis xyz="0 1 0" />
+    </joint>
+    <link name="sag_arka_tekerlek">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5708 0 0" />
+            <geometry>
+                <cylinder radius="0.06" length="0.04" />
+            </geometry>
+            <material name="siyah">
+                <color rgba="0.1 0.1 0.1 1.0" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5708 0 0" />
+            <geometry>
+                <cylinder radius="0.06" length="0.04" />
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.3" />
+            <inertia ixx="0.00031" ixy="0" ixz="0"
+                iyy="0.00054" iyz="0"
+                izz="0.00031" />
+        </inertial>
+    </link>
+    <joint name="sag_arka_eklem" type="continuous">
+        <parent link="base_link" />
+        <child link="sag_arka_tekerlek" />
+        <origin xyz="-0.17 -0.17 -0.05" />
+        <axis xyz="0 1 0" />
+    </joint>
+    <!-- SOL ÖN: dingil (direksiyonla dönen görünmez ara parça) -->
+    <link name="sol_on_dingil">
+        <inertial>
+            <mass value="0.05" />
+            <inertia ixx="0.00001" ixy="0" ixz="0"
+                iyy="0.00001" iyz="0"
+                izz="0.00001" />
+        </inertial>
+    </link>
+    <joint name="sol_direksiyon_eklem" type="revolute">
+        <parent link="base_link" />
+        <child link="sol_on_dingil" />
+        <origin xyz="0.17 0.17 -0.05" />
+        <axis xyz="0 0 1" />
+        <limit lower="-0.6" upper="0.6" effort="10" velocity="1.0" />
+    </joint>
+
+    <!-- SOL ÖN: tekerlek -->
+    <link name="sol_on_tekerlek">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5708 0 0" />
+            <geometry>
+                <cylinder radius="0.06" length="0.04" />
+            </geometry>
+            <material name="siyah">
+                <color rgba="0.1 0.1 0.1 1.0" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5708 0 0" />
+            <geometry>
+                <cylinder radius="0.06" length="0.04" />
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.3" />
+            <inertia ixx="0.00031" ixy="0" ixz="0"
+                iyy="0.00054" iyz="0"
+                izz="0.00031" />
+        </inertial>
+    </link>
+    <joint name="sol_on_eklem" type="continuous">
+        <parent link="sol_on_dingil" />
+        <child link="sol_on_tekerlek" />
+        <origin xyz="0 0 0" />
+        <axis xyz="0 1 0" />
+    </joint>
+    <link name="sag_on_dingil">
+        <inertial>
+            <mass value="0.05" />
+            <inertia ixx="0.00001" ixy="0" ixz="0"
+                iyy="0.00001" iyz="0"
+                izz="0.00001" />
+        </inertial>
+    </link>
+    <joint name="sag_direksiyon_eklem" type="revolute">
+        <parent link="base_link" />
+        <child link="sag_on_dingil" />
+        <origin xyz="0.17 -0.17 -0.05" />
+        <axis xyz="0 0 1" />
+        <limit lower="-0.6" upper="0.6" effort="10" velocity="1.0" />
+    </joint>
+
+    <!-- SOL ÖN: tekerlek -->
+    <link name="sag_on_tekerlek">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5708 0 0" />
+            <geometry>
+                <cylinder radius="0.06" length="0.04" />
+            </geometry>
+            <material name="siyah">
+                <color rgba="0.1 0.1 0.1 1.0" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5708 0 0" />
+            <geometry>
+                <cylinder radius="0.06" length="0.04" />
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.3" />
+            <inertia ixx="0.00031" ixy="0" ixz="0"
+                iyy="0.00054" iyz="0"
+                izz="0.00031" />
+        </inertial>
+    </link>
+    <joint name="sag_on_eklem" type="continuous">
+        <parent link="sag_on_dingil" />
+        <child link="sag_on_tekerlek" />
+        <origin xyz="0 0 0" />
+        <axis xyz="0 1 0" />
+    </joint>
+        <!-- MOTOR: Ackermann direksiyon eklentisi -->
+    <gazebo>
+        <plugin filename="gz-sim-ackermann-steering-system"
+                name="gz::sim::systems::AckermannSteering">
+            <left_joint>sol_arka_eklem</left_joint>
+            <right_joint>sag_arka_eklem</right_joint>
+            <left_steering_joint>sol_direksiyon_eklem</left_steering_joint>
+            <right_steering_joint>sag_direksiyon_eklem</right_steering_joint>
+            <wheel_separation>0.34</wheel_separation>
+            <kingpin_width>0.34</kingpin_width>
+            <wheel_base>0.17</wheel_base>
+            <wheel_radius>0.06</wheel_radius>
+            <steering_limit>0.6</steering_limit>
+            <topic>/cmd_vel</topic>
+            <odom_topic>/odom</odom_topic>
+        </plugin>
+    </gazebo>
+</robot>

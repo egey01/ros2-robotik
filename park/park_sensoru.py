@@ -27,6 +27,7 @@ from nav_msgs.msg import Odometry
 from std_msgs.msg import Float32
 
 DUVAR_X = 4.0
+MERKEZ_TAMPON_ARASI = 0.3
 
 class ParkSensoru(Node):
     def __init__(self):
@@ -38,7 +39,7 @@ class ParkSensoru(Node):
     def konum_geldi(self, konum):
         
         x = konum.pose.pose.position.x
-        mesafe = DUVAR_X - x
+        mesafe = DUVAR_X - x - MERKEZ_TAMPON_ARASI
         mesaj = Float32()
         mesaj.data = mesafe
         self.publisher.publish(mesaj)

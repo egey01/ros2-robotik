@@ -4,8 +4,8 @@ from launch import LaunchDescription
 from launch_ros.actions import Node
 
 URDF_YOLU = os.path.expanduser('~/robotik/robot/depo_robotu.urdf')
-KOD_YOLU = os.path.expanduser('~/robotik/robot/gazebo_devriye.py')
 
+DUNYA_YOLU = os.path.expanduser('~/robotik/dunyalar/depo.sdf')
 def generate_launch_description():
     with open(URDF_YOLU) as dosya:
         robot_tarifi = dosya.read()
@@ -14,7 +14,7 @@ def generate_launch_description():
     return LaunchDescription([
 
         ExecuteProcess(
-            cmd=['gz', 'sim', '-r', 'empty.sdf'],
+            cmd=['gz', 'sim', '-r', DUNYA_YOLU],
             output='screen'
         ),
 
@@ -36,9 +36,6 @@ def generate_launch_description():
             arguments=['/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
                        '/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry'],
         ),
-        ExecuteProcess(
-            cmd=['python3', KOD_YOLU],
-            output='screen'    
-        )
+       
         
     ])
